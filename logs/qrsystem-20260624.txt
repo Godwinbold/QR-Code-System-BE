@@ -1,0 +1,1149 @@
+2026-06-24 15:34:52.602 +01:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-06-24 15:34:52.719 +01:00 [INF] Executed DbCommand (50ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2026-06-24 15:34:52.724 +01:00 [INF] Database migration completed.
+2026-06-24 15:34:52.758 +01:00 [INF] User profile is available. Using 'C:\Users\MY LAPTOP\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-24 15:34:52.772 +01:00 [INF] Creating key {735b4c75-87e0-452b-b64f-29e288581bed} with creation date 2026-06-24 14:34:52Z, activation date 2026-06-24 14:34:52Z, and expiration date 2026-09-22 14:34:52Z.
+2026-06-24 15:34:52.790 +01:00 [INF] Writing data to file 'C:\Users\MY LAPTOP\AppData\Local\ASP.NET\DataProtection-Keys\key-735b4c75-87e0-452b-b64f-29e288581bed.xml'.
+2026-06-24 15:34:52.864 +01:00 [INF] Now listening on: http://localhost:5000
+2026-06-24 15:34:52.867 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-24 15:34:52.869 +01:00 [INF] Hosting environment: Production
+2026-06-24 15:34:52.871 +01:00 [INF] Content root path: C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API
+2026-06-24 15:39:43.267 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/register - application/json 105
+2026-06-24 15:39:43.325 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-06-24 15:39:43.332 +01:00 [INF] CORS policy execution successful.
+2026-06-24 15:39:43.522 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AuthController.Register (QrSystem.API)'
+2026-06-24 15:39:43.605 +01:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(QrSystem.Application.DTOs.RegisterRequest) on controller QrSystem.API.Controllers.AuthController (QrSystem.API).
+2026-06-24 15:39:44.753 +01:00 [INF] Executed DbCommand (73ms) [Parameters=[@__ToLower_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FirstName], [u].[LastName], [u].[PasswordHash], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @__ToLower_0
+2026-06-24 15:39:46.062 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 256), @p3='?' (Size = 100), @p4='?' (Size = 100), @p5='?' (Size = 4000), @p6='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FirstName], [LastName], [PasswordHash], [Role])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2026-06-24 15:39:46.211 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Boolean), @p4='?' (Size = 450), @p5='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [RefreshTokens] ([Id], [CreatedAt], [ExpiryDate], [IsRevoked], [Token], [UserId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-06-24 15:39:46.231 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[QrSystem.Application.DTOs.AuthResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-24 15:39:46.271 +01:00 [INF] Executed action QrSystem.API.Controllers.AuthController.Register (QrSystem.API) in 2652.3037ms
+2026-06-24 15:39:46.276 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AuthController.Register (QrSystem.API)'
+2026-06-24 15:39:46.285 +01:00 [INF] HTTP POST /api/auth/register responded 200 in 2963.3383 ms
+2026-06-24 15:39:46.301 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/register - 200 null application/json; charset=utf-8 3035.1549ms
+2026-06-24 15:39:46.334 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:39:46.381 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:39:46.392 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:39:46.769 +01:00 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:39:46.899 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 501.4808ms
+2026-06-24 15:39:46.904 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:39:46.907 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 569.1286 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:39:46.995 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:39:47.032 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 697.7338ms
+2026-06-24 15:39:47.038 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:39:47.051 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:39:47.055 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:39:47.067 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:39:47.074 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 14.9912ms
+2026-06-24 15:39:47.076 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:39:47.079 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 34.8487 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:39:47.095 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:39:47.121 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 82.7458ms
+2026-06-24 15:39:54.514 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:39:54.524 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:39:54.531 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:39:54.636 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:39:54.645 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:39:54.774 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 240.1094ms
+2026-06-24 15:39:54.777 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:39:54.779 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:39:54.780 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 259.1985 ms
+2026-06-24 15:39:54.787 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:39:54.790 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 275.4495ms
+2026-06-24 15:39:54.792 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:39:54.805 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:39:54.811 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:39:54.815 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 14.4878ms
+2026-06-24 15:39:54.818 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:39:54.820 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 34.4280 ms
+2026-06-24 15:39:54.824 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 44.5947ms
+2026-06-24 15:42:48.848 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:42:48.856 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:48.858 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:42:48.895 +01:00 [INF] Executed DbCommand (16ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:42:48.909 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 42.6506ms
+2026-06-24 15:42:48.912 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:48.916 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 61.3230 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:42:48.948 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:42:48.973 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 125.002ms
+2026-06-24 15:42:48.980 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:42:48.984 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:48.985 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:42:48.992 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:42:48.999 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 9.6421ms
+2026-06-24 15:42:49.002 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:49.003 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 19.0794 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:42:49.018 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:42:49.047 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 66.573ms
+2026-06-24 15:42:55.598 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:42:55.609 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:55.613 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:42:55.620 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:42:55.630 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 12.6535ms
+2026-06-24 15:42:55.632 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:55.634 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 26.0059 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:42:55.657 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:42:55.682 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 84.0771ms
+2026-06-24 15:42:55.689 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:42:55.693 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:55.696 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:42:55.702 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:42:55.712 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 12.3398ms
+2026-06-24 15:42:55.714 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:42:55.717 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 24.6433 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:42:55.740 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:42:55.762 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 73.7811ms
+2026-06-24 15:43:18.795 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:43:18.799 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:43:18.806 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:43:18.813 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:43:18.821 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 10.5335ms
+2026-06-24 15:43:18.823 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:43:18.824 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 25.9074 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:43:18.843 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:43:18.869 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 73.6372ms
+2026-06-24 15:43:18.876 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/analytics/summary - null null
+2026-06-24 15:43:18.881 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:43:18.883 +01:00 [INF] Route matched with {action = "GetSummary", controller = "Analytics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetSummary() on controller QrSystem.API.Controllers.AnalyticsController (QrSystem.API).
+2026-06-24 15:43:18.888 +01:00 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [QrScanLogs] AS [q]
+INNER JOIN [QrCodes] AS [q0] ON [q].[QrCodeId] = [q0].[Id]
+WHERE [q0].[UserId] = @__userId_0
+2026-06-24 15:43:18.894 +01:00 [INF] Executed action QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API) in 7.7619ms
+2026-06-24 15:43:18.896 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.AnalyticsController.GetSummary (QrSystem.API)'
+2026-06-24 15:43:18.898 +01:00 [ERR] HTTP GET /api/analytics/summary responded 500 in 17.3601 ms
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-24 15:43:18.911 +01:00 [ERR] Unhandled exception: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+System.InvalidOperationException: The LINQ expression 'DbSet<QrScanLog>()
+    .Join(
+        inner: DbSet<QrCode>(), 
+        outerKeySelector: q => EF.Property<Guid?>(q, "QrCodeId"), 
+        innerKeySelector: q0 => EF.Property<Guid?>(q0, "Id"), 
+        resultSelector: (o, i) => new TransparentIdentifier<QrScanLog, QrCode>(
+            Outer = o, 
+            Inner = i
+        ))
+    .Where(q => q.Inner.UserId == __userId_0 && q.Outer.ScannedAt >= __from_1)
+    .GroupBy(q => q.Outer.ScannedAt.Date)
+    .Select(g => new DailyScanDto(
+        g.Key, 
+        g
+            .AsQueryable()
+            .Count()
+    ))
+    .OrderBy(e0 => e0.Date)' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass12_0`1.<ExecuteAsync>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1.GetAsyncEnumerator(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable`1.GetAsyncEnumerator()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at QrSystem.Infrastructure.Repositories.AnalyticsRepository.GetDailyScansByUserAsync(Guid userId, Int32 days) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Infrastructure\Repositories\Repositories.cs:line 118
+   at QrSystem.Application.Services.AnalyticsService.GetSummaryAsync(Guid userId) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.Application\Services\AnalyticsService.cs:line 38
+   at QrSystem.API.Controllers.AnalyticsController.GetSummary() in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Controllers\AnalyticsController.cs:line 21
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at QrSystem.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\MY LAPTOP\Desktop\Project\qr-system\backend\QrSystem.API\Middleware\ExceptionMiddleware.cs:line 22
+2026-06-24 15:43:18.923 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/analytics/summary - 500 null application/json 47.087ms
+2026-06-24 15:48:29.533 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/qrcodes - application/json 166
+2026-06-24 15:48:29.540 +01:00 [INF] CORS policy execution successful.
+2026-06-24 15:48:29.544 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.Create (QrSystem.API)'
+2026-06-24 15:48:29.554 +01:00 [INF] Route matched with {action = "Create", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(QrSystem.Application.DTOs.QrCodeCreateRequest) on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:48:29.692 +01:00 [INF] Executed DbCommand (18ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 1000), @p3='?' (DbType = Boolean), @p4='?' (DbType = Boolean), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 200), @p8='?' (DbType = DateTime2), @p9='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [QrCodes] ([Id], [CreatedAt], [Description], [IsActive], [IsEncrypted], [PayloadJson], [QrType], [Title], [UpdatedAt], [UserId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-06-24 15:48:29.702 +01:00 [INF] Executing CreatedAtActionResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-24 15:48:29.756 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.Create (QrSystem.API) in 197.6106ms
+2026-06-24 15:48:29.760 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.Create (QrSystem.API)'
+2026-06-24 15:48:29.763 +01:00 [INF] HTTP POST /api/qrcodes responded 201 in 223.4372 ms
+2026-06-24 15:48:29.769 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/qrcodes - 201 null application/json; charset=utf-8 236.3168ms
+2026-06-24 15:48:31.328 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:48:31.333 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:48:31.335 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:48:31.355 +01:00 [INF] Executed DbCommand (13ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:48:31.388 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:48:31.392 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 52.5908ms
+2026-06-24 15:48:31.394 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:48:31.396 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 63.3591 ms
+2026-06-24 15:48:31.396 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:48:31.401 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 73.2795ms
+2026-06-24 15:48:31.407 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:48:31.413 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:48:31.420 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:48:31.424 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:48:31.426 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 8.8368ms
+2026-06-24 15:48:31.429 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:48:31.431 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 24.7704 ms
+2026-06-24 15:48:31.435 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 38.5368ms
+2026-06-24 15:48:37.953 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes/download/52824caf-4204-4473-9594-203cd38cd9c1?format=png - null null
+2026-06-24 15:48:37.962 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.Download (QrSystem.API)'
+2026-06-24 15:48:37.974 +01:00 [INF] Route matched with {action = "Download", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Download(System.Guid, System.String) on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:48:38.098 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[CreatedAt], [t].[Description], [t].[IsActive], [t].[IsEncrypted], [t].[PayloadJson], [t].[QrType], [t].[Title], [t].[UpdatedAt], [t].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM (
+    SELECT TOP(1) [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId]
+    FROM [QrCodes] AS [q]
+    WHERE [q].[Id] = @__id_0
+) AS [t]
+LEFT JOIN [QrScanLogs] AS [q0] ON [t].[Id] = [q0].[QrCodeId]
+ORDER BY [t].[Id]
+2026-06-24 15:48:39.590 +01:00 [INF] Executing FileContentResult, sending file with download name 'qrcode-52824caf-4204-4473-9594-203cd38cd9c1.png' ...
+2026-06-24 15:48:39.600 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.Download (QrSystem.API) in 1554.8573ms
+2026-06-24 15:48:39.605 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.Download (QrSystem.API)'
+2026-06-24 15:48:39.609 +01:00 [INF] HTTP GET /api/qrcodes/download/52824caf-4204-4473-9594-203cd38cd9c1 responded 200 in 1647.6323 ms
+2026-06-24 15:48:39.615 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes/download/52824caf-4204-4473-9594-203cd38cd9c1?format=png - 200 913 image/png 1662.2184ms
+2026-06-24 15:50:16.793 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:50:16.799 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:50:16.801 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:50:16.827 +01:00 [INF] Executed DbCommand (19ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:50:16.834 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:50:16.838 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 32.9532ms
+2026-06-24 15:50:16.841 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:50:16.844 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 46.3179 ms
+2026-06-24 15:50:16.845 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/qrcodes - null null
+2026-06-24 15:50:16.850 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 57.1025ms
+2026-06-24 15:50:16.855 +01:00 [INF] Executing endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:50:16.862 +01:00 [INF] Route matched with {action = "GetAll", controller = "QrCodes"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller QrSystem.API.Controllers.QrCodesController (QrSystem.API).
+2026-06-24 15:50:16.870 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [q].[Id], [q].[CreatedAt], [q].[Description], [q].[IsActive], [q].[IsEncrypted], [q].[PayloadJson], [q].[QrType], [q].[Title], [q].[UpdatedAt], [q].[UserId], [q0].[Id], [q0].[DeviceInfo], [q0].[IPAddress], [q0].[QrCodeId], [q0].[ScannedAt], [q0].[UserAgent]
+FROM [QrCodes] AS [q]
+LEFT JOIN [QrScanLogs] AS [q0] ON [q].[Id] = [q0].[QrCodeId]
+WHERE [q].[UserId] = @__userId_0
+ORDER BY [q].[CreatedAt] DESC, [q].[Id]
+2026-06-24 15:50:16.876 +01:00 [INF] Executing OkObjectResult, writing value of type 'QrSystem.Application.DTOs.ApiResponse`1[[System.Collections.Generic.IEnumerable`1[[QrSystem.Application.DTOs.QrCodeResponse, QrSystem.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-24 15:50:16.880 +01:00 [INF] Executed action QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API) in 13.0621ms
+2026-06-24 15:50:16.883 +01:00 [INF] Executed endpoint 'QrSystem.API.Controllers.QrCodesController.GetAll (QrSystem.API)'
+2026-06-24 15:50:16.886 +01:00 [INF] HTTP GET /api/qrcodes responded 200 in 31.3622 ms
+2026-06-24 15:50:16.892 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/qrcodes - 200 null application/json; charset=utf-8 46.4649ms
